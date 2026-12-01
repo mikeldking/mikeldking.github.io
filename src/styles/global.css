@@ -258,6 +258,28 @@ main > section + section {
   }
 }
 
+/* Job history: company, role, years. Columns line up across rows. */
+.work .row {
+  display: grid;
+  grid-template-columns: 16ch 1fr auto;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 0.3rem 0;
+}
+.work .role {
+  color: var(--muted);
+}
+@media (max-width: 30rem) {
+  .work .row {
+    grid-template-columns: 1fr auto;
+    gap: 0 1.5rem;
+    padding: 0.5rem 0;
+  }
+  .work .title {
+    grid-column: 1 / -1;
+  }
+}
+
 /* ---------- Article ---------- */
 
 .post-header {

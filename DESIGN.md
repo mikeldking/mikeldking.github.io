@@ -89,7 +89,8 @@ Rules:
   in `--muted`, pinned to the bottom of short pages. Social links live only here.
 - Vertical rhythm: `2.5rem` above the intro or article header, `3rem` between
   sections (each list sits in its own `<section>`), `0.3rem` of padding inside a row.
-- Below `30rem`, a row stacks its title above its metadata.
+- Below `30rem`, a row stacks its title above its metadata. A work row keeps
+  its role and years together on the second line.
 
 ## Components
 
@@ -97,6 +98,12 @@ Rules:
 - **Section label** (`.section-label`): a muted word above a list. Sentence case.
 - **Rows** (`.rows`): the one list pattern, used for posts. Title on the left,
   muted date (`.meta`) on the right, no rule. Use `PostList.astro`.
+- **Work** (`.rows.work`): job history on the home page, between the intro and
+  Writing. A row is company in `--fg`, role in `--muted`, years (`.meta`) on the
+  right, as `2020–Now`. The company column is a fixed `16ch` so roles line up.
+  One row per company, with the most recent title and the full span of years.
+  A row links to the company when it has a site. No descriptions, no logos.
+  Data lives in `src/data/work.ts`; use `WorkList.astro`.
 - **Prose** (`.prose`): rendered Markdown. Blockquotes get a 1px left rule and
   muted text; code blocks get a 1px `--rule` border and scroll horizontally.
 - **Post meta** (`.post-meta`): the date, then a muted `Markdown` link to the
@@ -105,7 +112,7 @@ Rules:
 
 ## Interaction and motion
 
-- **Row hover:** the date goes from `--muted` to `--fg`. 150ms ease.
+- **Row hover:** the date (or years) goes from `--muted` to `--fg`. 150ms ease.
 - **Links:** not underlined, except inside `.prose`, where they carry a 1px
   `--rule-hover` underline that takes the text colour on hover.
 - **Nav and footer links:** `--muted` to `--fg` on hover or when current.

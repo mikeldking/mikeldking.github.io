@@ -1,4 +1,5 @@
 import { SITE_DESCRIPTION, SITE_TITLE, SOCIALS } from "../consts";
+import { formatYears, WORK } from "../data/work";
 import { getPosts, postUrl, type Post } from "./posts";
 
 /** Absolute URL for a site path. */
@@ -55,6 +56,11 @@ export async function homeMarkdown(site: URL): Promise<string> {
   return [
     `# ${SITE_TITLE}`,
     `> ${SITE_DESCRIPTION}`,
+    "## Work",
+    WORK.map((job) => {
+      const company = job.href ? `[${job.company}](${job.href})` : job.company;
+      return `- ${company}: ${[job.role, formatYears(job)].filter(Boolean).join(", ")}`;
+    }).join("\n"),
     "## Writing",
     posts.map((post) => postListItem(post, site)).join("\n"),
     "## Elsewhere",
