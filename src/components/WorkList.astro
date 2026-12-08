@@ -1,0 +1,24 @@
+---
+import { formatYears, type Job } from "../data/work";
+
+interface Props {
+  jobs: Job[];
+}
+
+const { jobs } = Astro.props;
+---
+
+<ul class="rows work">
+  {jobs.map((job) => {
+    const Row = job.href ? "a" : "div";
+    return (
+      <li>
+        <Row class="row" href={job.href}>
+          <span class="title">{job.company}</span>
+          <span class="role">{job.role}</span>
+          <span class="meta">{formatYears(job)}</span>
+        </Row>
+      </li>
+    );
+  })}
+</ul>

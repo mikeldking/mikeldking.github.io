@@ -1,15 +1,22 @@
 ---
 import Base from "../layouts/Base.astro";
 import PostList from "../components/PostList.astro";
+import WorkList from "../components/WorkList.astro";
 import { SITE_DESCRIPTION, SITE_TITLE, SOCIALS } from "../consts";
+import { WORK } from "../data/work";
 import { getPosts } from "../lib/posts";
 
 const posts = await getPosts();
+const current = WORK.find((job) => job.end === undefined);
 const person = {
   "@type": "Person",
   name: SITE_TITLE,
   url: Astro.site!.href,
   description: SITE_DESCRIPTION,
+  ...(current && {
+    jobTitle: current.role,
+    worksFor: { "@type": "Organization", name: current.company, url: current.href },
+  }),
   sameAs: SOCIALS.filter((s) => s.href.startsWith("https://")).map((s) => s.href),
 };
 const jsonLd = {
@@ -25,6 +32,11 @@ const jsonLd = {
 <Base jsonLd={jsonLd}>
   <section class="intro">
     <p><b>Mikyo King</b> is a software builder and OSS engineer.</p>
+  </section>
+
+  <section>
+    <h2 class="section-label">Work</h2>
+    <WorkList jobs={WORK} />
   </section>
 
   <section>
